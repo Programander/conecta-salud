@@ -1,0 +1,14 @@
+{
+  "fecha": "2026-12-13 09:06:49",
+  "zona_horaria": "America/Santiago",
+  "version": "academica-entel-v1.0",
+  "rama": "academica/carga-entel-rut",
+  "commit": "3bcba527bb4cbe8b3d3051d8a69cd001c25c3602",
+  "recuperacion": "9e0048aa06c25efd1f7d9d6090de746a33bb2ec6",
+  "archivo": "conecta-salud-3.0-entel-v1.0.zip",
+  "bytes": 4125879,
+  "sha256": "f84c09aac4bb2446115271acf3efd63d88864bdc7426fc15569bb1b2a1ae4c4f",
+  "archivos_versionados_verificados": 275,
+  "plantilla": "public/plantilla-entel-ficticia.xlsx",
+  "informe": "docs/actualizacion-entel/informe-tecnico.md"
+}

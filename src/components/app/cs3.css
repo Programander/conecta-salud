@@ -1,0 +1,313 @@
+.marca3,
+.enlaces3,
+.barra3,
+.acciones3 {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+.marca3 {
+  font-size: 1.3rem;
+  font-weight: 750;
+  color: #075985;
+  text-decoration: none;
+}
+.marca3 svg {
+  background: #075985;
+  color: white;
+  border-radius: 0.65rem;
+  padding: 0.32rem;
+  width: 2.4rem;
+  height: 2.4rem;
+}
+.web3,
+.cs3 .entel-tabla {width:100%; border-collapse:collapse; font-size:.9rem;}
+.cs3 .entel-tabla :is(td,th) {padding:.5rem; text-align:left; border-bottom:1px solid #cfdddd;}
+.cs3 .entel-tabla thead {background:#e8f2f1;}
+.cs3 {
+  color: #16354a;
+  background: #f5f9fb;
+  font-family: system-ui, sans-serif;
+}
+.web3 header,
+.web3 > footer,
+.cs3 header {
+  background: white;
+  border-bottom: 1px solid #d3e2e8;
+}
+.web3 header > div,
+.web3 main,
+.web3 > footer > div {
+  max-width: 76rem;
+  margin: auto;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+}
+.web3 header > div,
+.hero3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.web3 nav a,
+.enlaces3 a {
+  padding: 0.6rem 0.35rem;
+  color: #075985;
+  font-weight: 600;
+}
+.hero3 {
+  padding: clamp(2rem, 6vw, 5rem) 0;
+}
+.hero3 > div,
+.hero3 > img {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+.hero3 img {
+  width: 45%;
+  max-height: 24rem;
+  object-fit: cover;
+  border-radius: 2rem;
+}
+.hero3 h1 {
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 720;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+  color: #093e5b;
+  max-width: 13ch;
+}
+.hero3 p {
+  font-size: 1.15rem;
+  margin: 1.2rem 0;
+}
+.boton3,
+.minsal3 > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.2rem;
+  background: #075985;
+  color: white;
+  border-radius: 0.7rem;
+  font-weight: 650;
+}
+.sec3 {
+  background: white;
+  color: #075985;
+  border: 1px solid #a9c6d1;
+}
+.secciones3 {
+  display: grid;
+  gap: 2rem;
+  padding-bottom: 2rem;
+}
+.secciones3 h2,
+.cs3 h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #104562;
+}
+.secciones3 h3 {
+  font-size: 1.12rem;
+  font-weight: 680;
+}
+.secciones3 section {
+  scroll-margin-top: 1rem;
+}
+.accesos3,
+.info3,
+.kpis3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+.accesos3 a,
+.info3 article,
+.kpis3 article,
+.caja3,
+.cs3 .cs-tarjeta {
+  background: white;
+  border: 1px solid #d6e3e9;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 3px 14px #07598509;
+}
+.accesos3 a {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-weight: 650;
+  color: #075985;
+}
+.accesos3 a span {
+  flex: 1;
+}
+.info3 article > svg {
+  color: #0284c7;
+}
+.info3 p,
+.campana3 p,
+.minsal3 p {
+  margin: 0.55rem 0;
+  line-height: 1.55;
+}
+.info3 footer {
+  margin-top: 0.8rem;
+  font-size: 0.83rem;
+  color: #506775;
+}
+.info3 a,
+.cs3 article a {
+  text-decoration: underline;
+  color: #075985;
+}
+.campana3,
+.minsal3 {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: clamp(1rem, 4vw, 2.3rem);
+  border-radius: 1.1rem;
+  background: #e1f2f9;
+}
+.minsal3 {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  background: #0a4b6c;
+  color: white;
+}
+.secciones3 .minsal3 h2,
+.cs3 .minsal3 h2 {
+  color: white;
+}
+.minsal3 > a {
+  background: white;
+  color: #075985;
+}
+.campana3 > svg {
+  flex-shrink: 0;
+}
+.secciones3 details {
+  background: white;
+  border-bottom: 1px solid #dae4ea;
+  padding: 0.9rem 1.1rem;
+}
+.secciones3 summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.secciones3 details p {
+  margin: 0.75rem 0;
+}
+.layout3 {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 1.4rem;
+  align-items: start;
+}
+.rail3 {
+  display: grid;
+  gap: 0.3rem;
+  position: sticky;
+  top: 1rem;
+  background: #fff;
+  border: 1px solid #dae4ea;
+  border-radius: 1rem;
+  padding: 0.5rem;
+}
+.rail3 button {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-align: left;
+  padding: 0.7rem;
+  border-radius: 0.6rem;
+  min-height: 44px;
+}
+.rail3 button[aria-current="page"] {
+  background: #e0f1fa;
+  color: #075985;
+  font-weight: 700;
+}
+.cs3 small,
+.web3 small {
+  font-size: 0.85rem;
+}
+.mes3 {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.25rem;
+  text-align: center;
+  margin: 1rem 0;
+}
+.mes3 button {
+  border: 1px solid #d0dfe7;
+  border-radius: 0.45rem;
+  min-height: 44px;
+  background: white;
+}
+.mes3 button[aria-pressed="true"] {
+  background: #075985;
+  color: white;
+}
+.mes3 button b {
+  display: block;
+  line-height: 0.7;
+}
+.cs3 .acciones3 button,
+.cs3 .acciones3 a {
+  min-height: 44px;
+}
+.cs3 progress {
+  accent-color: #0284c7;
+  width: 100%;
+}
+.web3 :focus-visible,
+.cs3 :focus-visible {
+  outline: 3px solid #c16400;
+  outline-offset: 3px;
+}
+@media (max-width: 720px) {
+  .layout3 {
+    display: block;
+  }
+  .rail3 {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .paciente3 .rail3 {
+    position: fixed;
+    z-index: 5;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 0.25rem 0.15rem max(0.25rem, env(safe-area-inset-bottom));
+    border-radius: 0.75rem 0.75rem 0 0;
+  }
+  .paciente3 .rail3 button {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    font-size: 0.69rem;
+    gap: 0.1rem;
+    padding: 0.15rem;
+    overflow-wrap: anywhere;
+  }
+  .paciente3 {
+    padding-bottom: 6rem;
+  }
+  .hero3 img {
+    width: 100%;
+  }
+  .web3 header nav {
+    font-size: 0.85rem;
+  }
+}
+
+@media(max-width:720px){.paciente3 .rail3 button span{font-size:.66rem;white-space:nowrap;text-align:center}}

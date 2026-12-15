@@ -1,0 +1,61 @@
+name: conecta-salud-academica
+
+services:
+  db:
+    image: public.ecr.aws/supabase/postgres:17.12.0.002
+    pull_policy: never
+    environment:
+      POSTGRES_USER: supabase_admin
+      POSTGRES_DB: postgres
+      PGDATA: /var/lib/postgresql/data
+      POSTGRES_PASSWORD: ${CS3_DB_PASSWORD:?}
+      JWT_SECRET: ${CS3_JWT_SECRET:?}
+      JWT_EXP: "3600"
+    volumes:
+      - datos_v2:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 25
+
+  auth:
+    image: public.ecr.aws/supabase/gotrue:v2.198.0
+    pull_policy: never
+    # GoTrue puede incluir el correo en sus eventos de diagnóstico. No se retienen en Docker.
+    logging:
+      driver: none
+    ports:
+      - "127.0.0.1:57425:9999"
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: "9999"
+      API_EXTERNAL_URL: http://127.0.0.1:57425
+      GOTRUE_SITE_URL: http://127.0.0.1:57425
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:${CS3_DB_PASSWORD:?}@db:5432/postgres
+      GOTRUE_JWT_SECRET: ${CS3_JWT_SECRET:?}
+      GOTRUE_JWT_EXP: "3600"
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_JWT_ADMIN_ROLES: service_role
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
+      GOTRUE_MAILER_AUTOCONFIRM: "true"
+      GOTRUE_EXTERNAL_PHONE_ENABLED: "false"
+      GOTRUE_EXTERNAL_ANONYMOUS_USERS_ENABLED: "false"
+      GOTRUE_DISABLE_SIGNUP: "false"
+
+  rest:
+    image: public.ecr.aws/supabase/postgrest:v16.6
+    pull_policy: never
+    ports:
+      - "127.0.0.1:57421:3000"
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${CS3_DB_PASSWORD:?}@db:5432/postgres
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_DB_SCHEMAS: cs3_api
+      PGRST_DB_MAX_ROWS: "100"
+      PGRST_JWT_SECRET: ${CS3_JWT_SECRET:?}
+
+volumes:
+  datos_v2: {}

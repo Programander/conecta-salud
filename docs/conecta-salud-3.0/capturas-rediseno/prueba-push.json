@@ -1,0 +1,42 @@
+{
+  "navegador": "Edg/158.0.4370.61",
+  "permiso": "granted",
+  "pruebaRecibida": true,
+  "programadaRecibidaConPaginaCerrada": true,
+  "eventosConPaginaCerrada": [
+    {
+      "servicio": "pushMessaging",
+      "nombre": "Push message received",
+      "tiempo": 1796662044.9929628,
+      "detalle": []
+    },
+    {
+      "servicio": "pushMessaging",
+      "nombre": "Push event dispatched",
+      "tiempo": 1796662045.104306,
+      "detalle": []
+    },
+    {
+      "servicio": "pushMessaging",
+      "nombre": "Push event completed",
+      "tiempo": 1796662045.1906478,
+      "detalle": [
+        "Success"
+      ]
+    },
+    {
+      "servicio": "notifications",
+      "nombre": "Notification displayed",
+      "tiempo": 1796662045.185172,
+      "detalle": []
+    },
+    {
+      "servicio": "notifications",
+      "nombre": "Notification closed",
+      "tiempo": 1796662070.411417,
+      "detalle": []
+    }
+  ],
+  "paginaCerradaEn": "2026-12-07T16:44:50.361Z",
+  "comprobadoEn": "2026-12-07T16:48:33.106Z"
+}

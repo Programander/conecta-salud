@@ -1,0 +1,252 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-primary-deep: var(--primary-deep);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --font-sans: "Figtree", system-ui, sans-serif;
+  --font-display: "Outfit", system-ui, sans-serif;
+  --shadow-soft: var(--shadow-soft);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.985 0.006 240);
+  --foreground: oklch(0.24 0.05 255);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.05 255);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.05 255);
+  --primary: oklch(0.48 0.15 252);
+  --primary-foreground: oklch(0.99 0 0);
+  --primary-deep: oklch(0.33 0.11 255);
+  --secondary: oklch(0.95 0.025 240);
+  --secondary-foreground: oklch(0.33 0.11 255);
+  --muted: oklch(0.955 0.012 240);
+  --muted-foreground: oklch(0.5 0.03 250);
+  --accent: oklch(0.93 0.06 160);
+  --accent-foreground: oklch(0.38 0.09 160);
+  --success: oklch(0.66 0.13 160);
+  --success-foreground: oklch(0.99 0 0);
+  --warning: oklch(0.8 0.14 75);
+  --warning-foreground: oklch(0.32 0.07 60);
+  --destructive: oklch(0.58 0.21 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.91 0.015 245);
+  --input: oklch(0.9 0.015 245);
+  --ring: oklch(0.48 0.15 252);
+  --chart-1: oklch(0.55 0.15 252);
+  --chart-2: oklch(0.66 0.13 160);
+  --chart-3: oklch(0.7 0.12 210);
+  --chart-4: oklch(0.75 0.13 75);
+  --chart-5: oklch(0.6 0.18 25);
+  --gradient-hero: linear-gradient(135deg, oklch(0.36 0.12 255) 0%, oklch(0.48 0.15 252) 55%, oklch(0.6 0.12 190) 100%);
+  --shadow-soft: 0 10px 30px -12px color-mix(in oklab, var(--primary) 25%, transparent);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.24 0.05 255);
+  --sidebar-primary: oklch(0.48 0.15 252);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.95 0.025 240);
+  --sidebar-accent-foreground: oklch(0.33 0.11 255);
+  --sidebar-border: oklch(0.91 0.015 245);
+  --sidebar-ring: oklch(0.48 0.15 252);
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+@utility bg-hero { background-image: var(--gradient-hero); }
+@layer base {
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
+}
+
+/* Tema del portal del paciente. Las vistas de demostración conservan el suyo. */
+.cs-institucional {
+  --background: oklch(0.969 0.011 237);
+  --foreground: oklch(0.279 0.041 260);
+  --primary: oklch(0.443 0.110 241);
+  --primary-deep: oklch(0.292 0.066 245);
+  --secondary: oklch(0.932 0.032 236);
+  --secondary-foreground: var(--primary-deep);
+  --muted: oklch(0.956 0.013 238);
+  --muted-foreground: oklch(0.446 0.045 257);
+  --success: oklch(0.448 0.119 151);
+  --accent: oklch(0.938 0.038 158);
+  --accent-foreground: oklch(0.372 0.086 154);
+  --warning: oklch(0.88 0.102 82);
+  --warning-foreground: oklch(0.39 0.087 62);
+  --destructive: oklch(0.47 0.165 25);
+  --border: oklch(0.894 0.022 242);
+  --input: oklch(0.58 0.046 250);
+  --ring: var(--primary);
+  --gradient-hero: linear-gradient(130deg, var(--primary-deep), var(--primary) 78%, oklch(0.588 0.158 242));
+  --shadow-soft: 0 10px 30px -20px oklch(0.32 0.08 245 / 38%);
+  --font-display: system-ui, sans-serif;
+  font-family: system-ui, sans-serif;
+}
+
+@layer components {
+  .cs-ancho { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .cs-portada {
+    background: radial-gradient(ellipse at 90% 4%, var(--secondary), transparent 65%), var(--background);
+  }
+  .cs-titulo { @apply text-2xl font-bold tracking-tight text-primary-deep sm:text-[2rem]; }
+  .cs-tarjeta { @apply min-w-0 rounded-2xl border bg-card shadow-soft; }
+  .cs-icono { @apply inline-grid size-11 place-items-center rounded-xl bg-secondary text-primary; }
+  .cs-nav-link { @apply inline-flex min-h-11 items-center rounded-lg px-3 font-semibold text-primary hover:bg-secondary; }
+  .cs-salto { @apply sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-card focus:p-3 focus:font-semibold focus:text-primary; }
+}
+
+.cs-institucional :is(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+.cs-institucional :is(h1, h2, h3, h4, p, a, button) { overflow-wrap: anywhere; }
+.cs-institucional :is(input, select, textarea) { scroll-margin-bottom: 6rem; }
+.cs-institucional :is(input:not([type="checkbox"]):not([type="radio"]), select) { min-height: 44px; }
+.cs-institucional main button { min-height: 44px; }
+.cs-institucional main button:not([aria-current]):not(nav button) { white-space: normal; }
+.cs-institucional button, .cs-institucional a { scroll-margin-bottom: 6rem; }
+.cs-institucional :is(section[id], li[tabindex="-1"], #titulo-seccion) { scroll-margin-block: 1rem 6rem; }
+.cs-institucional nav button { scroll-margin-bottom: 0; }
+.cs-institucional nav button span { overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-institucional *, .cs-institucional *::before, .cs-institucional *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (display-mode: standalone) {
+  .cs-institucional {
+    min-height: 100dvh;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  .cs-institucional > header { padding-top: env(safe-area-inset-top); }
+}
+
+@media (max-width: 63.999rem) and (display-mode: standalone) {
+  .cs-institucional nav[aria-label="Secciones del portal"] {
+    padding-left: max(.25rem, env(safe-area-inset-left));
+    padding-right: max(.25rem, env(safe-area-inset-right));
+  }
+}
+
+@media (pointer: coarse) {
+  .cs-institucional :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+    font-size: max(1rem, 16px);
+  }
+}
+
+.cs3 h2 { font-size: 1.35rem; font-weight: 650; margin: .5rem 0; color: var(--primary-deep); }
+.cs3 h3 { font-size: 1.13rem; font-weight: 650; }
+.cs3 label { display: block; font-weight: 550; margin: .65rem 0; }
+.cs3 input:not([type=checkbox]), .cs3 select { display: block; width: 100%; border: 1px solid #839ba5; border-radius: .5rem; padding: .65rem; margin-top: .25rem; background: white; color: #173647; }
+.cs3 p { margin-block: .4rem; }
+.cs3 main a { text-decoration: underline; }

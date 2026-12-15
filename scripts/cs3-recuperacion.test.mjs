@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {randomUUID} from "node:crypto";
+import {execFileSync} from "node:child_process";
+const base="http://127.0.0.1:5283/cs3-auth/";
+const email="recuperacion-"+randomUUID().slice(0,8)+"@example.test";
+const vieja=randomUUID(),nueva=randomUUID();
+const pedir=(ruta,body,method="POST",jwt)=>fetch(base+ruta,{method,redirect:"error",headers:{"Content-Type":"application/json",...(jwt?{Authorization:"Bearer "+jwt}:{})},body:JSON.stringify(body)});
+assert.ok((await pedir("signup",{email,password:vieja})).ok);
+const token=execFileSync(process.execPath,["scripts/cs3-recuperar.mjs",email],{encoding:"utf8",stdio:["ignore","pipe","pipe"]}).trim();
+const verificar=()=>pedir("verify",{type:"recovery",email,token});
+const r=await verificar();assert.ok(r.ok,"Auth debe aceptar el código emitido por el operador.");
+assert.ok((await pedir("user",{password:nueva},"PUT",(await r.json()).access_token)).ok);
+assert.ok(!(await verificar()).ok,"El código ya canjeado debe quedar inutilizable.");
+assert.ok(!(await pedir("token?grant_type=password",{email,password:vieja})).ok);
+assert.ok((await pedir("token?grant_type=password",{email,password:nueva})).ok);
+console.log("OK Recuperación con cuenta sintética independiente, código de un solo uso y contraseña nueva a través del proxy local.");
